@@ -1,41 +1,36 @@
-import express from "express";
+import exp from "express";
+import mongoose from "mongoose";
 
-// Import mongoose connect function
-import { connect } from "mongoose";
+import { userApi } from "./apis/userApi.js";
+import { productApi } from "./apis/productApi.js";
 
-// Import Product API router
-import productApi from "./apis/productApi.js";
+//create express application object
+const app = exp();
+//store port number in variable
+const port = 4000;
+//middleware to convert incoming JSON into javascript object
+app.use(exp.json());
 
-// Import User API router
-import userApi from "./apis/userApi.js";
+//function to connect MongoDB database
+async function connectDB() {
+  try {
+    //Connect to MongoDB database
+    await mongoose.connect("mongodb://localhost:27017/ecomdb");
+    //print succes message if DB is connected
+    console.log("DB Connected");
 
+//Start server only after DB connection is successful
+    app.listen(port, () =>
+      console.log(` Server running on port ${port}`)
+    );
+  } catch (err) {
+    console.log(" DB Error:", err);
+  }
+}
+//call the connectDB function to connect database
+connectDB();
 
-// Create express application
-const app = express();
-
-
-// Convert JSON request body into JS object
-app.use(express.json());
-
-
-
-// Connect to MongoDB database
-connect("mongodb://127.0.0.1:27017/productdb")
-  .then(() => console.log(" MongoDB Connected Successfully"))
-  .catch((err) => console.log(" DB Connection Error:", err));
-
-
-
-// Product routes working here
-app.use("/product-api", productApi);
-
-// User routes separate here
+//use userApi routes when URL starts with /user-api
 app.use("/user-api", userApi);
-
-
-
-const PORT = 4000;
-
-app.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
-});
+//Use productApi routes when URL starts with /product-api
+app.use("/product-api", productApi);

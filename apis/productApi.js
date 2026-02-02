@@ -2,7 +2,7 @@
 import express from "express";
 import ProductModel from "../models/productModel.js";
 
-const productApi = express.Router();
+export const productApi = express.Router();
 
 // POST /product - create new product
 productApi.post("/product", async (req, res, next) => {

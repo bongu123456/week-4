@@ -1,61 +1,92 @@
-### Get all users
-GET http://localhost:4000/user-api/users
-Content-Type: application/json
-
-###create a new user
-POST http://localhost:4000/user-api/users
-Content-Type: application/json
-
-{
-  "username": "charan",
-  "password": "1234",
-  "age": 21
-}
+### read all users
+GET http://127.0.0.1:4000/user-api/users
 
 
-###put
-PUT http://localhost:4000/user-api/users/697f7bb3a2e70b71835aadff
+### create user
+POST http://127.0.0.1:4000/user-api/users
 Content-Type: application/json
 
 {
-  "username": "amulya",
-  "password": "1234",
-  "age": 20
+    "username":"sudha",
+    "password":"ssss",
+    "age":14
+    
 }
 
 
-
-###delete
-DELETE http://localhost:4000/user-api/users/697f7bb3a2e70b71835aadff
-Content-Type: application/json
-
-
-
-
+### read  user by obj id
+GET http://127.0.0.1:4000/user-api/users/697dbe8b2c09ae5ad3fa6ad0
 
 
 ###
+PUT http://127.0.0.1:4000/user-api/users/697dbe8b2c09ae5ad3fa6ad0
+Content-Type: application/json
+
+{
+    "username":"srank",
+    "password":"grth",
+    "age":29
+}
+
+
+###
+DELETE  http://127.0.0.1:4000/user-api/users/697dbe8b2c09ae5ad3fa6ad0
+
+
+
+//product 
+
+###post
 POST http://localhost:4000/product-api/product
 Content-Type: application/json
 
 {
-  "name": "Laptop",
-  "price": 50000,
-  "stock": 10,
-  "category": "electronics"
+  "pid": 5678,
+  "name": "fridge",
+  "price": 400
 }
-###get
-GET  http://localhost:4000/product-api/products
+
+###get products
+GET http://127.0.0.1:4000/product-api/products
 Content-Type: application/json
 
-###get
-GET http://localhost:4000/product-api/product/697f39299e73dc0ee5802c57
+
+### Get product by objectId
+GET http://127.0.0.1:4000/product-api/product/6980c3f142c836f1b0649988
 Content-Type: application/json
 
-###put
-PUT http://localhost:4000/product-api/product/697f39299e73dc0ee5802c57
+###update
+PUT http://localhost:4000/product-api/product/6980c3f142c836f1b0649988
 Content-Type: application/json
 
-###delete
-DELETE http://localhost:4000/product-api/product/697f39299e73dc0ee5802c57
+{
+  "name": "oven",
+  "price": 950
+}
+
+###delete the product
+DELETE http://localhost:4000/product-api/product/6980c3f142c836f1b0649988
 Content-Type: application/json
+
+###Req from route
+GET http://localhost:4000/user-api/test
+Content-Type: application/json
+
+###Update 
+POST http://localhost:4000/user-api/users
+Content-Type: application/json
+
+{
+    "username":"amulya",
+    "password":"abcdef",
+    "age":20
+}
+
+###user authentication(login)request
+POST http://localhost:4000/user-api/auth
+Content-Type: application/json
+
+{
+    "username":"amulya",
+    "password":"abcdef"
+}
